@@ -1,4 +1,4 @@
-# 🪻 IrisTaxon Lab — Dashboard Riset Komparatif Taksonomi Iris
+# IrisTaxon Lab — Dashboard Riset Komparatif Taksonomi Iris
 
 Aplikasi web interaktif berbasis **Python Streamlit** untuk analisis komparatif algoritma **K-Nearest Neighbors (KNN)**, **Decision Tree (CART)**, **Gaussian Naïve Bayes (GNB)**, dan **Random Forest** pada klasifikasi taksonomi spesies tanaman *Iris*.
 

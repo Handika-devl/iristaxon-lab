@@ -137,7 +137,7 @@ def get_discrepancy_audit(df_uci: pd.DataFrame, df_bezdek: pd.DataFrame) -> pd.D
         rows.append(
             {
                 "Index": idx,
-                "Status": "⚠️ Galat Pencatatan" if is_diff else "ℹ️ Referensi Indeks 9",
+                "Status": "Galat Pencatatan" if is_diff else "Referensi Indeks 9",
                 "UCI iris.data": f"[{uci_row['sepal_length']}, {uci_row['sepal_width']}, {uci_row['petal_length']}, {uci_row['petal_width']}]",
                 "bezdekIris.data": f"[{bez_row['sepal_length']}, {bez_row['sepal_width']}, {bez_row['petal_length']}, {bez_row['petal_width']}]",
                 "Spesies": bez_row["species"],

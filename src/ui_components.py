@@ -112,10 +112,11 @@ def render_kpi_card(label: str, value: str, sub: str, accent: str = "#8B5CF6") -
 
 def render_section_header(icon: str, title: str) -> None:
     """Render a clean styled section header."""
+    icon_html = f'<span style="font-size:1.25rem;">{icon}</span>' if icon else ""
     st.markdown(
         f"""
         <div class="section-header">
-          <span style="font-size:1.25rem;">{icon}</span>
+          {icon_html}
           <h3>{html.escape(title)}</h3>
         </div>
         """,
