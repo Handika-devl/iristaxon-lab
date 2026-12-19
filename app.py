@@ -1,6 +1,6 @@
-﻿"""
-IrisTaxon Lab â€” Interactive Scientific Dashboard for Comparative Iris Taxonomy.
-Author: Handika (A11.2024.15755) â€” UDINUS Semarang (2026)
+"""
+IrisTaxon Lab — Interactive Scientific Dashboard for Comparative Iris Taxonomy.
+Author: Handika (A11.2024.15755) — UDINUS Semarang (2026)
 """
 
 from __future__ import annotations
@@ -73,7 +73,7 @@ from src.visualizations import (
 # ---------------------------------------------------------------------------
 st.set_page_config(
     page_title="IrisTaxon Lab | Handika",
-    page_icon="ðŸª»",
+    page_icon="🪻",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -127,12 +127,12 @@ df_uci, df_bez, df_clean, df_clean_eng, df_uci_dups, df_bez_dups = get_base_data
 render_sidebar_brand(len(df_clean))
 
 PAGES = [
-    "ðŸ  Beranda",
-    "ðŸ” Audit Dataset & EDA",
-    "ðŸ§ª Eksperimen Komparatif",
-    "ðŸŒ³ Interpretabilitas & Trade-Off",
-    "ðŸª» Live Classifier",
-    "ðŸ“¦ Ekspor & Dokumentasi",
+    "🏠 Beranda",
+    "🔍 Audit Dataset & EDA",
+    "🧪 Eksperimen Komparatif",
+    "🌳 Interpretabilitas & Trade-Off",
+    "🪻 Live Classifier",
+    "📦 Ekspor & Dokumentasi",
 ]
 
 selected_page = st.sidebar.radio("Navigasi", PAGES, label_visibility="collapsed")
@@ -143,20 +143,20 @@ render_sidebar_status("bezdekIris.data", len(df_clean))
 # ---------------------------------------------------------------------------
 # PAGE 1: BERANDA (EXECUTIVE DASHBOARD)
 # ---------------------------------------------------------------------------
-if selected_page == "ðŸ  Beranda":
+if selected_page == "🏠 Beranda":
     render_hero_banner()
 
     c1, c2, c3, c4 = st.columns(4)
     with c1:
-        render_kpi_card("Total Sampel", "150 â†’ 149 Unik", "1 duplikat alami dihapus", "#10B981")
+        render_kpi_card("Total Sampel", "150 → 149 Unik", "1 duplikat alami dihapus", "#10B981")
     with c2:
         render_kpi_card("Dimensi Fitur", "4 Asli + 3 Rekayasa", "Rasio & Luas Morfologi", "#8B5CF6")
     with c3:
-        render_kpi_card("Model Dievaluasi", "4 Algoritma", "KNN â€¢ CART â€¢ GNB â€¢ RF", "#06B6D4")
+        render_kpi_card("Model Dievaluasi", "4 Algoritma", "KNN • CART • GNB • RF", "#06B6D4")
     with c4:
-        render_kpi_card("Target Tolok Ukur", "Acc â‰¥ 96.67%", "ROC-AUC (OvR) â‰¥ 0.99", "#F59E0B")
+        render_kpi_card("Target Tolok Ukur", "Acc ≥ 96.67%", "ROC-AUC (OvR) ≥ 0.99", "#F59E0B")
 
-    render_section_header("ðŸ”¬", "Tiga Sorotan Masalah Utama Penelitian")
+    render_section_header("🔬", "Tiga Sorotan Masalah Utama Penelitian")
     h1, h2, h3 = st.columns(3)
     with h1:
         st.markdown(
@@ -167,8 +167,8 @@ if selected_page == "ðŸ  Beranda":
               </div>
               <p style="font-size:0.86rem;color:#D1D5DB;line-height:1.55;margin:0;">
                 <code>Iris-setosa</code> terpisah secara linear sempurna, sedangkan <code>Iris-versicolor</code>
-                dan <code>Iris-virginica</code> memiliki zona tumpang tindih pada panjang petal <strong>4.50â€“5.10 cm</strong>
-                dan lebar petal <strong>1.40â€“1.80 cm</strong>.
+                dan <code>Iris-virginica</code> memiliki zona tumpang tindih pada panjang petal <strong>4.50–5.10 cm</strong>
+                dan lebar petal <strong>1.40–1.80 cm</strong>.
               </p>
             </div>
             """,
@@ -182,8 +182,8 @@ if selected_page == "ðŸ  Beranda":
                 02. Kolinearitas Ekstrem (r = 0.9629)
               </div>
               <p style="font-size:0.86rem;color:#D1D5DB;line-height:1.55;margin:0;">
-                <code>petal_length</code> dan <code>petal_width</code> berkorelasi sangat tinggi (<strong>r â‰ˆ 0.9629</strong>).
-                Kondisi ini menguji asumsi independensi bersyarat pada <em>Gaussian NaÃ¯ve Bayes</em> serta
+                <code>petal_length</code> dan <code>petal_width</code> berkorelasi sangat tinggi (<strong>r ≈ 0.9629</strong>).
+                Kondisi ini menguji asumsi independensi bersyarat pada <em>Gaussian Naïve Bayes</em> serta
                 sensitivitas jarak pada <em>KNN</em>.
               </p>
             </div>
@@ -199,7 +199,7 @@ if selected_page == "ðŸ  Beranda":
               </div>
               <p style="font-size:0.86rem;color:#D1D5DB;line-height:1.55;margin:0;">
                 File <code>iris.data</code> standar UCI memiliki galat pencatatan pada indeks <strong>34 &amp; 37</strong>
-                (identik dengan indeks 9 â†’ 3 duplikat). <code>bezdekIris.data</code> mengoreksi galat ini sehingga
+                (identik dengan indeks 9 → 3 duplikat). <code>bezdekIris.data</code> mengoreksi galat ini sehingga
                 hanya tersisa 1 duplikat alami (indeks 101 &amp; 142).
               </p>
             </div>
@@ -207,7 +207,7 @@ if selected_page == "ðŸ  Beranda":
             unsafe_allow_html=True,
         )
 
-    render_section_header("ðŸ§­", "Metodologi Penelitian â€” 6 Tahap CRISP-DM")
+    render_section_header("🧭", "Metodologi Penelitian — 6 Tahap CRISP-DM")
     st.markdown(
         """
         <div class="crisp-grid">
@@ -224,7 +224,7 @@ if selected_page == "ðŸ  Beranda":
           <div class="crisp-step">
             <div class="crisp-num">TAHAP 03</div>
             <div class="crisp-title">Data Preparation</div>
-            <div class="crisp-desc">Deduplikasi 150 â†’ 149 sampel, rekayasa 3 fitur morfologi, &amp; StandardScaler dalam Pipeline.</div>
+            <div class="crisp-desc">Deduplikasi 150 → 149 sampel, rekayasa 3 fitur morfologi, &amp; StandardScaler dalam Pipeline.</div>
           </div>
           <div class="crisp-step">
             <div class="crisp-num">TAHAP 04</div>
@@ -250,10 +250,10 @@ if selected_page == "ðŸ  Beranda":
 # ---------------------------------------------------------------------------
 # PAGE 2: AUDIT DATASET & EDA MORFOMETRIK
 # ---------------------------------------------------------------------------
-elif selected_page == "ðŸ” Audit Dataset & EDA":
-    render_section_header("ðŸ”", "Audit Dataset & Eksplorasi Morfometrik")
+elif selected_page == "🔍 Audit Dataset & EDA":
+    render_section_header("🔍", "Audit Dataset & Eksplorasi Morfometrik")
 
-    with st.expander("ðŸ“¤ Uji File Dataset Kustom (Opsional: iris.data / bezdekIris.data)"):
+    with st.expander("📤 Uji File Dataset Kustom (Opsional: iris.data / bezdekIris.data)"):
         uploaded_file = st.file_uploader(
             "Upload file CSV/DATA tanpa atau dengan header (trailing blank lines dibersihkan otomatis):",
             type=["csv", "data", "txt"],
@@ -271,9 +271,9 @@ elif selected_page == "ðŸ” Audit Dataset & EDA":
                 st.error(f"Gagal mem-parsing file: {exc}")
 
     tab1, tab2, tab3 = st.tabs([
-        "ðŸ“‹ Audit Diskrepansi & Duplikasi",
-        "ðŸ“Š Eksplorasi 2D & 3D Interaktif",
-        "ðŸŽ¯ Peta Zona Tumpang Tindih",
+        "📋 Audit Diskrepansi & Duplikasi",
+        "📊 Eksplorasi 2D & 3D Interaktif",
+        "🎯 Peta Zona Tumpang Tindih",
     ])
 
     with tab1:
@@ -336,7 +336,7 @@ elif selected_page == "ðŸ” Audit Dataset & EDA":
         st.plotly_chart(plot_overlap_zone_scatter(df_clean_eng), width="stretch")
         st.markdown(
             f"**Ditemukan {len(overlap_df)} spesimen di Zona Tumpang Tindih** "
-            "(`petal_length`: 4.50â€“5.10 cm, `petal_width`: 1.40â€“1.80 cm):"
+            "(`petal_length`: 4.50–5.10 cm, `petal_width`: 1.40–1.80 cm):"
         )
         st.dataframe(overlap_df, width="stretch", hide_index=True)
 
@@ -344,14 +344,14 @@ elif selected_page == "ðŸ” Audit Dataset & EDA":
 # ---------------------------------------------------------------------------
 # PAGE 3: EKSPERIMEN KOMPARATIF (4 SKENARIO)
 # ---------------------------------------------------------------------------
-elif selected_page == "ðŸ§ª Eksperimen Komparatif":
-    render_section_header("ðŸ§ª", "Eksperimen Komparatif â€” 4 Skenario Pengujian")
+elif selected_page == "🧪 Eksperimen Komparatif":
+    render_section_header("🧪", "Eksperimen Komparatif — 4 Skenario Pengujian")
 
     t1, t2, t3, t4 = st.tabs([
-        "1ï¸âƒ£ Dampak Dataset",
-        "2ï¸âƒ£ Dampak Preprocessing",
-        "3ï¸âƒ£ Tuning & Validation Curve",
-        "4ï¸âƒ£ Leaderboard, CM & ROC-AUC",
+        "1️⃣ Dampak Dataset",
+        "2️⃣ Dampak Preprocessing",
+        "3️⃣ Tuning & Validation Curve",
+        "4️⃣ Leaderboard, CM & ROC-AUC",
     ])
 
     with t1:
@@ -422,7 +422,7 @@ elif selected_page == "ðŸ§ª Eksperimen Komparatif":
 
         curve_choice = st.selectbox("Pilih Validation Curve Interaktif:", list(val_curves.keys()))
         st.plotly_chart(
-            plot_validation_curve(val_curves[curve_choice], f"Validation Curve â€” {curve_choice}"),
+            plot_validation_curve(val_curves[curve_choice], f"Validation Curve — {curve_choice}"),
             width="stretch",
         )
 
@@ -451,7 +451,7 @@ elif selected_page == "ðŸ§ª Eksperimen Komparatif":
             hide_index=True,
         )
 
-        st.markdown("#### Confusion Matrix 3Ã—3 Berdampingan (Out-of-Fold 10-Fold CV)")
+        st.markdown("#### Confusion Matrix 3×3 Berdampingan (Out-of-Fold 10-Fold CV)")
         cm_cols = st.columns(4)
         for col, algo in zip(cm_cols, ALGO_NAMES):
             with col:
@@ -474,8 +474,8 @@ elif selected_page == "ðŸ§ª Eksperimen Komparatif":
 # ---------------------------------------------------------------------------
 # PAGE 4: INTERPRETABILITAS & TRADE-OFF (SUB-CPMK 8.2.2)
 # ---------------------------------------------------------------------------
-elif selected_page == "ðŸŒ³ Interpretabilitas & Trade-Off":
-    render_section_header("ðŸŒ³", "Interpretabilitas Model & Analisis Trade-Off (Sub-CPMK 8.2.2)")
+elif selected_page == "🌳 Interpretabilitas & Trade-Off":
+    render_section_header("🌳", "Interpretabilitas Model & Analisis Trade-Off (Sub-CPMK 8.2.2)")
 
     best_models, _, _, _ = get_tuned_and_eval_results(df_clean, use_engineered=True)
     dt_pipe = best_models["Decision Tree"]
@@ -485,7 +485,7 @@ elif selected_page == "ðŸŒ³ Interpretabilitas & Trade-Off":
     fig_dt = plot_decision_tree_dark(dt_pipe, ALL_FEATURES)
     st.pyplot(fig_dt, width="stretch")
 
-    with st.expander("ðŸ“œ Lihat Aturan Taksonomi IF-THEN (Siap Baca Ahli Botani)"):
+    with st.expander("📜 Lihat Aturan Taksonomi IF-THEN (Siap Baca Ahli Botani)"):
         rules_text = get_decision_tree_rules(dt_pipe, ALL_FEATURES)
         st.code(rules_text, language="text")
 
@@ -510,32 +510,32 @@ elif selected_page == "ðŸŒ³ Interpretabilitas & Trade-Off":
         [
             {
                 "Algoritma": "K-Nearest Neighbors (KNN)",
-                "Kompleksitas Latih": "O(1) â€” Lazy Learner",
-                "Kompleksitas Inferensi": "O(n Â· d)",
+                "Kompleksitas Latih": "O(1) — Lazy Learner",
+                "Kompleksitas Inferensi": "O(n · d)",
                 "Sensitivitas Skala": "Sangat Tinggi (Wajib Scaler)",
                 "Sensitivitas Kolinearitas": "Sedang (Jarak terdistorsi)",
                 "Interpretabilitas": "Grey-Box (Berbasis Tetangga)",
             },
             {
                 "Algoritma": "Decision Tree (CART)",
-                "Kompleksitas Latih": "O(n Â· d Â· log n)",
+                "Kompleksitas Latih": "O(n · d · log n)",
                 "Kompleksitas Inferensi": "O(depth)",
                 "Sensitivitas Skala": "Invarian (Tidak perlu Scaler)",
                 "Sensitivitas Kolinearitas": "Rendah (Pilih fitur terbaik)",
                 "Interpretabilitas": "White-Box (Aturan IF-THEN jelas)",
             },
             {
-                "Algoritma": "Gaussian NaÃ¯ve Bayes",
-                "Kompleksitas Latih": "O(n Â· d)",
-                "Kompleksitas Inferensi": "O(c Â· d)",
+                "Algoritma": "Gaussian Naïve Bayes",
+                "Kompleksitas Latih": "O(n · d)",
+                "Kompleksitas Inferensi": "O(c · d)",
                 "Sensitivitas Skala": "Rendah (Distribusi per fitur)",
                 "Sensitivitas Kolinearitas": "Tinggi (Asumsi independensi)",
-                "Interpretabilitas": "Probabilistik Parametrik (Î¼, Ïƒ)",
+                "Interpretabilitas": "Probabilistik Parametrik (μ, σ)",
             },
             {
                 "Algoritma": "Random Forest",
-                "Kompleksitas Latih": "O(T Â· n Â· âˆšd Â· log n)",
-                "Kompleksitas Inferensi": "O(T Â· depth)",
+                "Kompleksitas Latih": "O(T · n · √d · log n)",
+                "Kompleksitas Inferensi": "O(T · depth)",
                 "Sensitivitas Skala": "Invarian",
                 "Sensitivitas Kolinearitas": "Rendah (Subsampling fitur)",
                 "Interpretabilitas": "Black-Box (Feature Importance)",
@@ -548,13 +548,13 @@ elif selected_page == "ðŸŒ³ Interpretabilitas & Trade-Off":
 # ---------------------------------------------------------------------------
 # PAGE 5: LIVE CLASSIFIER (SIMULASI PREDIKSI INTERAKTIF)
 # ---------------------------------------------------------------------------
-elif selected_page == "ðŸª» Live Classifier":
-    render_section_header("ðŸª»", "Live Classifier â€” Simulasi Taksonomi Real-Time")
+elif selected_page == "🪻 Live Classifier":
+    render_section_header("🪻", "Live Classifier — Simulasi Taksonomi Real-Time")
 
     bundle = get_production_bundle(df_clean)
     le = bundle["label_encoder"]
 
-    tab_single, tab_batch = st.tabs(["ðŸ”¬ Simulasi Spesimen Tunggal", "ðŸ“‚ Prediksi Batch (CSV)"])
+    tab_single, tab_batch = st.tabs(["🔬 Simulasi Spesimen Tunggal", "📂 Prediksi Batch (CSV)"])
 
     with tab_single:
         # Session state defaults for sliders
@@ -572,13 +572,13 @@ elif selected_page == "ðŸª» Live Classifier":
         with col_in:
             st.markdown("**Preset Cepat Spesimen:**")
             p1, p2, p3, p4 = st.columns(4)
-            if p1.button("ðŸŒ¿ Setosa", width="stretch"):
+            if p1.button("🌿 Setosa", width="stretch"):
                 st.session_state.sl, st.session_state.sw, st.session_state.pl, st.session_state.pw = presets["setosa"]
-            if p2.button("ðŸŒ¼ Versicolor", width="stretch"):
+            if p2.button("🌼 Versicolor", width="stretch"):
                 st.session_state.sl, st.session_state.sw, st.session_state.pl, st.session_state.pw = presets["versicolor"]
-            if p3.button("ðŸª» Virginica", width="stretch"):
+            if p3.button("🪻 Virginica", width="stretch"):
                 st.session_state.sl, st.session_state.sw, st.session_state.pl, st.session_state.pw = presets["virginica"]
-            if p4.button("âš ï¸ Zona Ambigu", width="stretch"):
+            if p4.button("⚠️ Zona Ambigu", width="stretch"):
                 st.session_state.sl, st.session_state.sw, st.session_state.pl, st.session_state.pw = presets["ambigu"]
 
             sl = st.slider("Sepal Length (cm)", 4.0, 8.0, step=0.1, key="sl")
@@ -639,11 +639,11 @@ elif selected_page == "ðŸª» Live Classifier":
 
             if is_in_overlap_zone(pl, pw):
                 render_callout(
-                    "Spesimen berada di <strong>Zona Tumpang Tindih Versicolorâ€“Virginica</strong> "
-                    "(<code>petal_length</code> 4.50â€“5.10 cm &amp; <code>petal_width</code> 1.40â€“1.80 cm). "
+                    "Spesimen berada di <strong>Zona Tumpang Tindih Versicolor–Virginica</strong> "
+                    "(<code>petal_length</code> 4.50–5.10 cm &amp; <code>petal_width</code> 1.40–1.80 cm). "
                     "Periksa probabilitas kedua kelas atau bandingkan keempat model secara bersamaan.",
                     variant="warning",
-                    title="âš ï¸ Peringatan Zona Ambigu Morfologi",
+                    title="⚠️ Peringatan Zona Ambigu Morfologi",
                 )
 
             # 3 Mini-cards engineered features
@@ -653,7 +653,7 @@ elif selected_page == "ðŸª» Live Classifier":
             with e2:
                 render_kpi_card("Petal Ratio", f"{petal_ratio:.2f}", "petal_length / width", "#F59E0B")
             with e3:
-                render_kpi_card("Petal Area", f"{petal_area:.2f} cmÂ²", "petal_length Ã— width", "#8B5CF6")
+                render_kpi_card("Petal Area", f"{petal_area:.2f} cm²", "petal_length × width", "#8B5CF6")
 
             if model_choice == "Compare All 4 Models":
                 comp_rows = []
@@ -694,7 +694,7 @@ elif selected_page == "ðŸª» Live Classifier":
                     st.success(f"Berhasil memprediksi {len(bdf_out)} spesimen menggunakan {batch_algo}.")
                     st.dataframe(bdf_out, width="stretch")
                     st.download_button(
-                        "â¬‡ï¸ Download Hasil Prediksi (CSV)",
+                        "⬇️ Download Hasil Prediksi (CSV)",
                         data=bdf_out.to_csv(index=False).encode("utf-8"),
                         file_name="iris_batch_predictions.csv",
                         mime="text/csv",
@@ -706,8 +706,8 @@ elif selected_page == "ðŸª» Live Classifier":
 # ---------------------------------------------------------------------------
 # PAGE 6: EKSPOR ARTEFAK & DOKUMENTASI
 # ---------------------------------------------------------------------------
-elif selected_page == "ðŸ“¦ Ekspor & Dokumentasi":
-    render_section_header("ðŸ“¦", "Ekspor Artefak Riset & Model Terkalibrasi")
+elif selected_page == "📦 Ekspor & Dokumentasi":
+    render_section_header("📦", "Ekspor Artefak Riset & Model Terkalibrasi")
 
     df_s1 = get_scenario_1_results()
     df_s2 = get_scenario_2_results(df_clean)
@@ -734,7 +734,7 @@ elif selected_page == "ðŸ“¦ Ekspor & Dokumentasi":
             """
             <div class="glass-card">
               <div style="color:#10B981;font-weight:700;font-size:0.95rem;margin-bottom:0.4rem;">
-                ðŸ“„ bezdekIris_clean_149.csv
+                📄 bezdekIris_clean_149.csv
               </div>
               <p style="font-size:0.84rem;color:#9CA3AF;line-height:1.5;">
                 Dataset terkoreksi (149 sampel unik bebas duplikasi) lengkap dengan 4 fitur asli dan 3 fitur rekayasa morfologi.
@@ -744,7 +744,7 @@ elif selected_page == "ðŸ“¦ Ekspor & Dokumentasi":
             unsafe_allow_html=True,
         )
         st.download_button(
-            "â¬‡ï¸ Download Dataset Clean (149)",
+            "⬇️ Download Dataset Clean (149)",
             data=df_clean_eng.to_csv(index=False).encode("utf-8"),
             file_name="bezdekIris_clean_149.csv",
             mime="text/csv",
@@ -756,7 +756,7 @@ elif selected_page == "ðŸ“¦ Ekspor & Dokumentasi":
             """
             <div class="glass-card">
               <div style="color:#F59E0B;font-weight:700;font-size:0.95rem;margin-bottom:0.4rem;">
-                ðŸ“Š experiment_summary.csv
+                📊 experiment_summary.csv
               </div>
               <p style="font-size:0.84rem;color:#9CA3AF;line-height:1.5;">
                 Rekapitulasi metrik seluruh skenario eksperimen (Accuracy, Precision, Recall, F1, ROC-AUC, &amp; Latensi ms).
@@ -766,7 +766,7 @@ elif selected_page == "ðŸ“¦ Ekspor & Dokumentasi":
             unsafe_allow_html=True,
         )
         st.download_button(
-            "â¬‡ï¸ Download Ringkasan Eksperimen",
+            "⬇️ Download Ringkasan Eksperimen",
             data=exp_summary.to_csv(index=False).encode("utf-8"),
             file_name="iristaxon_experiment_summary.csv",
             mime="text/csv",
@@ -778,7 +778,7 @@ elif selected_page == "ðŸ“¦ Ekspor & Dokumentasi":
             """
             <div class="glass-card">
               <div style="color:#8B5CF6;font-weight:700;font-size:0.95rem;margin-bottom:0.4rem;">
-                ðŸ¤– iris_taxonomic_classifier.joblib
+                🤖 iris_taxonomic_classifier.joblib
               </div>
               <p style="font-size:0.84rem;color:#9CA3AF;line-height:1.5;">
                 Bundel model terkalibrasi (KNN, CART, GNB, RF) + StandardScaler Pipeline + LabelEncoder siap produksi.
@@ -788,14 +788,14 @@ elif selected_page == "ðŸ“¦ Ekspor & Dokumentasi":
             unsafe_allow_html=True,
         )
         st.download_button(
-            "â¬‡ï¸ Download Model (.joblib)",
+            "⬇️ Download Model (.joblib)",
             data=joblib_buf.getvalue(),
             file_name="iris_taxonomic_classifier.joblib",
             mime="application/octet-stream",
             width="stretch",
         )
 
-    render_section_header("ðŸ“˜", "Dokumentasi Teknis & Reproduksibilitas")
+    render_section_header("📘", "Dokumentasi Teknis & Reproduksibilitas")
     render_callout(
         "Seluruh eksperimen menggunakan <code>random_state=42</code>, <strong>10-Fold Stratified Cross-Validation</strong>, "
         "dan <code>StandardScaler</code> yang dibungkus di dalam <code>sklearn.pipeline.Pipeline</code> sehingga parameter "
